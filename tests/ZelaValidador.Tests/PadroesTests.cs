@@ -4,7 +4,7 @@ namespace ZelaValidador.Tests;
 
 /// <summary>
 /// Testa as duas Regex isoladamente com as mesmas cadeias usadas na tabela
-/// de testes dos AFDs no JFLAP (ver README, secao 3).
+/// de testes dos AFDs no JFLAP (ver README, secao 5).
 /// </summary>
 public class PadroesTests
 {

@@ -31,6 +31,7 @@ public class ValidadorExemplosTests
         { "invalido_12_comando_minusculo.zela", false, "Erro na linha 2: comando \"ir\" desconhecido." },
         { "invalido_13_fim_duplicado.zela", false, "Erro na linha 4: nenhum comando pode aparecer depois de FIM_RONDA." },
         { "invalido_14_repetir_zero.zela", false, "Erro na linha 2: \"0\" nao e um inteiro positivo valido (deve ser maior que zero)." },
+        { "invalido_15_sem_fim_ronda.zela", false, "Erro: arquivo terminou sem FIM_RONDA." },
     };
 
     [Theory]

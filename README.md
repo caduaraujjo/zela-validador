@@ -126,7 +126,7 @@ Essas mesmas cadeias são verificadas automaticamente contra as Regex do C# em `
 
 Cada `REPETIR` empilha um `RegistroBloco { LinhaAbertura, ContemAcao }`. Uma ação válida marca `ContemAcao = true` no topo da pilha; ao fechar um `FIM_REPETIR`, se o topo nunca recebeu uma ação o arquivo é inválido, e — se ainda houver um bloco abaixo — esse bloco também é marcado como contendo ação (a ação interna "conta" para o externo). `FIM_RONDA` só é aceito se a pilha estiver vazia (todo bloco foi fechado).
 
-Rastreamento passo a passo de `exemplos/valido_04_aninhado.zela` (saída real de `--trace`, pilha mostrada com o topo primeiro):
+Rastreamento passo a passo de `exemplos/valido_04_aninhado.zela` (baseado na saída real de `--trace`, com a coluna "Efeito" explicativa acrescentada à mão; as linhas de delimitador — `INICIO_RONDA` e `FIM_RONDA` — também foram acrescentadas manualmente, pois `--trace` não as imprime; pilha mostrada com o topo primeiro):
 
 | Linha | Comando | Pilha antes de processar | Efeito |
 |---|---|---|---|
@@ -183,8 +183,9 @@ Todos os arquivos abaixo estão em `exemplos/` e têm um teste equivalente em `t
 | `invalido_12_comando_minusculo.zela` | `Erro na linha 2: comando "ir" desconhecido.` | comandos em minúsculas não são reconhecidos | igual ao esperado |
 | `invalido_13_fim_duplicado.zela` | `Erro na linha 4: nenhum comando pode aparecer depois de FIM_RONDA.` | segundo `FIM_RONDA` é conteúdo após o término da ronda | igual ao esperado |
 | `invalido_14_repetir_zero.zela` | `Erro na linha 2: "0" nao e um inteiro positivo valido (deve ser maior que zero).` | `REPETIR 0` não é um inteiro positivo | igual ao esperado |
+| `invalido_15_sem_fim_ronda.zela` | `Erro: arquivo terminou sem FIM_RONDA.` | o arquivo termina sem a palavra FIM_RONDA | igual ao esperado |
 
-`dotnet test` confirma as 18 linhas acima (mais os testes de Regex) em 42 testes, todos aprovados.
+`dotnet test` confirma as 19 linhas acima (mais os testes de Regex) em 43 testes, todos aprovados.
 
 ## 9. Roteiro para apresentação (15 minutos)
 
